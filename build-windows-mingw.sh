@@ -63,7 +63,11 @@ for src in $C_SRCS; do
 done
 
 echo "Linking GalaxyCollision.exe (MinGW cross-compile)..."
-$CXX -o "$OUT/GalaxyCollision.exe" $OBJS \
+# -static: link libstdc++, libgcc and libwinpthread statically into
+# the .exe, so it runs on a plain Windows laptop with no MinGW
+# installed. Without this the .exe fails at startup with
+# "libstdc++-6.dll was not found".
+$CXX -static -o "$OUT/GalaxyCollision.exe" $OBJS \
     -lopengl32 -lgdi32 -luser32 -lkernel32 -lshell32
 
 echo "Copying assets, shaders and data files..."
