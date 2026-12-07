@@ -1,0 +1,90 @@
+#version 430 core
+// galaxy_sim.comp — GPU gravity for the Galaxy Collision Simulator.
+// One invocation per particle. Each particle feels the pull of the
+// two galaxy cores (softened dual-core gravity) plus the extra dark
+// matter halo mass when the halo is on. Stars do NOT pull each other
+// (restricted N-body, Toomre & Toomre 1972). Semi-implicit Euler:
+// velocity first, then position. The particles live in an SSBO, so
+// the CPU never touches them after the initial upload: the GPU does
+// all 500,000+ updates in parallel every frame.
+//
+// The gravity formula (from the spec):
+//   a = G * M_core * r_vec / pow(dot(r_vec, r_vec) + softening^2, 1.5)
+// where r_vec points FROM the particle TO the core.
+layout(local_size_x = 256) in;
+
+struct Particle
+{
+    vec4 posAndSize;    // xyz world position, w base point size (px)
+    vec4 velAndMass;    // xyz velocity, w luminance weight
+    vec4 colorAndLayer; // rgb linear HDR color, w layer (0 gas, 1 star, 2 bulge)
+};
+
+layout(std430, binding = 0) buffer Particles
+{
+    Particle p[];
+};
+
+uniform uint uCount;          // how many particles to update in this range
+uniform uint uOffset;         // first particle index of this range
+                              // (background stars are never updated)
+uniform vec2 uCore0Pos;       // Milky Way core position (world px)
+uniform float uCore0Mass;     // Milky Way core mass
+uniform vec2 uCore1Pos;       // Andromeda core position (world px)
+uniform float uCore1Mass;     // Andromeda core mass (0 = disabled)
+uniform vec2 uCore2Pos;       // Intruder core position (third galaxy)
+uniform float uCore2Mass;     // Intruder core mass (0 = no intruder)
+uniform float uHaloMass;      // extra dark matter mass per core (0 = halo off)
+uniform float uG;             // gravity constant in pixel units (200)
+uniform float uSoftening;     // Plummer softening in px (15)
+uniform float uDt;            // timestep (1/60)
+uniform float uDissipation;   // orbital energy loss per step (0 = none,
+                              // small >0 during a close core encounter
+                              // so the nuclei spiral in and merge)
+
+void main()
+{
+    uint i = gl_GlobalInvocationID.x + uOffset;
+    if (gl_GlobalInvocationID.x >= uCount) return;
+
+    vec2 pos = p[i].posAndSize.xy;
+    vec2 vel = p[i].velAndMass.xy;
+
+    // Pull of core 0 (Milky Way), plus its dark matter halo.
+    vec2 r0 = uCore0Pos - pos;
+    float d2_0 = dot(r0, r0) + uSoftening * uSoftening;
+    float a0 = uG * (uCore0Mass + uHaloMass) / pow(d2_0, 1.5);
+    vec2 acc = r0 * a0;
+
+    // Pull of core 1 (Andromeda), plus its halo. Skipped when its
+    // mass is zero (the one-galaxy proof sets it to zero).
+    if (uCore1Mass > 0.0)
+    {
+        vec2 r1 = uCore1Pos - pos;
+        float d2_1 = dot(r1, r1) + uSoftening * uSoftening;
+        float a1 = uG * (uCore1Mass + uHaloMass) / pow(d2_1, 1.5);
+        acc += r1 * a1;
+    }
+
+    // Pull of core 2 (the intruder dwarf galaxy, if one was added).
+    // Its mass is small (1000 vs 4000), so it bends the arms a little
+    // without tearing the two big galaxies apart.
+    if (uCore2Mass > 0.0)
+    {
+        vec2 r2 = uCore2Pos - pos;
+        float d2_2 = dot(r2, r2) + uSoftening * uSoftening;
+        float a2 = uG * uCore2Mass / pow(d2_2, 1.5);
+        acc += r2 * a2;
+    }
+
+    // Velocity first (semi-implicit Euler), then position.
+    vel += acc * uDt;
+    // Subtle orbital energy dissipation: during a close core
+    // encounter this drains energy so the nuclei spiral inward
+    // and merge instead of passing through forever.
+    vel *= (1.0 - uDissipation);
+    pos += vel * uDt;
+
+    p[i].posAndSize.xy = pos;
+    p[i].velAndMass.xy = vel;
+}

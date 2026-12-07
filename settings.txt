@@ -1,0 +1,12 @@
+# settings.txt
+# Galaxy Collision Simulator: runtime settings, plain key=value.
+# Written by the app (Settings > Save Settings) and read at startup.
+# A missing file means "use the defaults". A bad value shows the red
+# banner and the defaults are kept (never a crash).
+speed=1.00
+starPercent=100
+gravity=1.00
+halo=1
+bloom=1
+preset=0
+zoom=1.00

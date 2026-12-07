@@ -1,0 +1,32 @@
+# scenarios.txt
+# Galaxy Collision Simulator: saved scenarios, plain key=value.
+# One [name] section per scenario. Managed by ScenarioMapper
+# (<fstream> only): the header's Save button writes the current
+# settings under the current preset's name.
+[Head-on Collision]
+speed=1.00
+starCount=100
+gravity=1.00
+halo=1
+preset=0
+
+[Slow Merge]
+speed=1.00
+starCount=100
+gravity=1.00
+halo=1
+preset=1
+
+[Flyby]
+speed=1.00
+starCount=100
+gravity=1.00
+halo=1
+preset=2
+
+[Custom Run]
+speed=1.00
+starCount=100
+gravity=1.00
+halo=1
+preset=3

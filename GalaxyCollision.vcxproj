@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{A1B2C3D4-1111-4222-8333-444455556666}</ProjectGuid>
+    <RootNamespace>GalaxyCollision</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)x64\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)x64\$(Configuration)\obj\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)x64\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)x64\$(Configuration)\obj\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_GLFW_WIN32;_CRT_SECURE_NO_WARNINGS;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>glad\include;src_gl;third_party\glfw\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /Y /E /I "$(ProjectDir)assets" "$(OutDir)assets"
+xcopy /Y /E /I "$(ProjectDir)shaders" "$(OutDir)shaders"
+xcopy /Y "$(ProjectDir)settings.txt" "$(OutDir)"
+xcopy /Y "$(ProjectDir)scenarios.txt" "$(OutDir)"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_GLFW_WIN32;_CRT_SECURE_NO_WARNINGS;WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>glad\include;src_gl;third_party\glfw\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /Y /E /I "$(ProjectDir)assets" "$(OutDir)assets"
+xcopy /Y /E /I "$(ProjectDir)shaders" "$(OutDir)shaders"
+xcopy /Y "$(ProjectDir)settings.txt" "$(OutDir)"
+xcopy /Y "$(ProjectDir)scenarios.txt" "$(OutDir)"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="GpuRenderer.cpp" />
+    <ClCompile Include="CelestialBody.cpp" />
+    <ClCompile Include="SpiralGalaxy.cpp" />
+    <ClCompile Include="DarkMatterHalo.cpp" />
+    <ClCompile Include="GravitationalCore.cpp" />
+    <ClCompile Include="LuminousEmitter.cpp" />
+    <ClCompile Include="IntruderGalaxy.cpp" />
+    <ClCompile Include="StarParticle.cpp" />
+    <ClCompile Include="AstrophysicsAuditor.cpp" />
+    <ClCompile Include="SimulationException.cpp" />
+    <ClCompile Include="ScenarioMapper.cpp" />
+    <ClCompile Include="SimulationEngine.cpp" />
+    <ClCompile Include="UserInterface.cpp" />
+    <ClCompile Include="glad\src\glad.c" />
+    <ClCompile Include="third_party\glfw\src\context.c" />
+    <ClCompile Include="third_party\glfw\src\init.c" />
+    <ClCompile Include="third_party\glfw\src\input.c" />
+    <ClCompile Include="third_party\glfw\src\monitor.c" />
+    <ClCompile Include="third_party\glfw\src\platform.c" />
+    <ClCompile Include="third_party\glfw\src\vulkan.c" />
+    <ClCompile Include="third_party\glfw\src\window.c" />
+    <ClCompile Include="third_party\glfw\src\win32_init.c" />
+    <ClCompile Include="third_party\glfw\src\win32_joystick.c" />
+    <ClCompile Include="third_party\glfw\src\win32_module.c" />
+    <ClCompile Include="third_party\glfw\src\win32_monitor.c" />
+    <ClCompile Include="third_party\glfw\src\win32_thread.c" />
+    <ClCompile Include="third_party\glfw\src\win32_time.c" />
+    <ClCompile Include="third_party\glfw\src\win32_window.c" />
+    <ClCompile Include="third_party\glfw\src\wgl_context.c" />
+    <ClCompile Include="third_party\glfw\src\egl_context.c" />
+    <ClCompile Include="third_party\glfw\src\null_init.c" />
+    <ClCompile Include="third_party\glfw\src\null_joystick.c" />
+    <ClCompile Include="third_party\glfw\src\null_monitor.c" />
+    <ClCompile Include="third_party\glfw\src\null_window.c" />
+    <ClCompile Include="third_party\glfw\src\osmesa_context.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="GpuRenderer.h" />
+    <ClInclude Include="Types.h" />
+    <ClInclude Include="Physics.h" />
+    <ClInclude Include="CelestialBody.h" />
+    <ClInclude Include="SpiralGalaxy.h" />
+    <ClInclude Include="DarkMatterHalo.h" />
+    <ClInclude Include="GravitationalCore.h" />
+    <ClInclude Include="LuminousEmitter.h" />
+    <ClInclude Include="IntruderGalaxy.h" />
+    <ClInclude Include="StarParticle.h" />
+    <ClInclude Include="AstrophysicsAuditor.h" />
+    <ClInclude Include="SimulationException.h" />
+    <ClInclude Include="ScenarioMapper.h" />
+    <ClInclude Include="SimulationEngine.h" />
+    <ClInclude Include="UserInterface.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="shaders\galaxy_sim.comp" />
+    <None Include="shaders\galaxy.vert" />
+    <None Include="shaders\galaxy.frag" />
+    <None Include="shaders\galaxy_quad.vs" />
+    <None Include="shaders\galaxy_quad.fs" />
+    <None Include="shaders\bright.fs" />
+    <None Include="shaders\blur.fs" />
+    <None Include="shaders\composite.fs" />
+    <None Include="shaders\quad.vs" />
+    <None Include="shaders\solid.fs" />
+    <None Include="shaders\text.vs" />
+    <None Include="shaders\text.fs" />
+    <None Include="settings.txt" />
+    <None Include="scenarios.txt" />
+    <None Include="MASTER_BUILD_PROMPT.md" />
+    <None Include="RENDER_SWITCH_OPENGL.md" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

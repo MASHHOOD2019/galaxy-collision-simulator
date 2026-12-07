@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Shaders">
+      <UniqueIdentifier>{A1B2C3D4-7777-4222-8333-444455556666}</UniqueIdentifier>
+      <Extensions>comp;vert;frag;vs;fs;glsl</Extensions>
+    </Filter>
+    <Filter Include="Third Party">
+      <UniqueIdentifier>{A1B2C3D4-8888-4222-8333-444455556666}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GpuRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CelestialBody.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SpiralGalaxy.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DarkMatterHalo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GravitationalCore.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="LuminousEmitter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="IntruderGalaxy.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StarParticle.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="AstrophysicsAuditor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SimulationException.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ScenarioMapper.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SimulationEngine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="UserInterface.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="glad\src\glad.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\context.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\init.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\input.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\monitor.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\platform.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\vulkan.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\window.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_init.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_joystick.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_module.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_monitor.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_thread.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_time.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_window.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\wgl_context.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\egl_context.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\null_init.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\null_joystick.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\null_monitor.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\null_window.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\osmesa_context.c">
+      <Filter>Third Party</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="GpuRenderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Types.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Physics.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CelestialBody.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SpiralGalaxy.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DarkMatterHalo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GravitationalCore.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LuminousEmitter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IntruderGalaxy.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StarParticle.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AstrophysicsAuditor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SimulationException.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ScenarioMapper.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SimulationEngine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="UserInterface.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="shaders\galaxy_sim.comp">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\galaxy.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\galaxy.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\galaxy_quad.vs">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\galaxy_quad.fs">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\bright.fs">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\blur.fs">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\composite.fs">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\quad.vs">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\solid.fs">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\text.vs">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="shaders\text.fs">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="settings.txt">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="scenarios.txt">
+      <Filter>Source Files</Filter>
+    </None>
+  </ItemGroup>
+</Project>
