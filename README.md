@@ -9,6 +9,13 @@ the merger, using a restricted N-body model (Toomre & Toomre 1972):
 two heavy galaxy cores pull every star, and stars do not pull each
 other.
 
+## Screenshots
+
+![Main menu](screenshots/menu.png)
+![Approach phase](screenshots/approach.png)
+![Merger phase](screenshots/merger.png)
+![Approach phase with bloom off](screenshots/approach-no-bloom.png)
+
 ## What is real, and what is not
 
 Real: the two cores pull the stars with Newton's law, with Plummer
